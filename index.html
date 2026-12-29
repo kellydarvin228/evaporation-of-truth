@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaporation of Truth — Кодекс администрации</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070608;
+      --bg-panel: rgba(20, 14, 17, 0.8);
+      --bg-card: rgba(255, 255, 255, 0.028);
+      --crimson: #7d1f2d;
+      --crimson-bright: #b53548;
+      --crimson-soft: rgba(125, 31, 45, 0.22);
+      --ash: #e8e2e2;
+      --muted: #9f9496;
+      --silver: #c9bfc0;
+      --border: rgba(165, 58, 76, 0.26);
+      --border-soft: rgba(255, 255, 255, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ash);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(circle at 14% 10%, rgba(125, 31, 45, 0.22), transparent 46%),
+        radial-gradient(circle at 86% 86%, rgba(95, 20, 34, 0.18), transparent 48%),
+        radial-gradient(circle at 50% 45%, transparent 35%, rgba(0,0,0,0.88) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0;
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    #embers { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 38px 18px 120px;
+      position: relative;
+      z-index: 2;
+    }
+    header {
+      text-align: center;
+      padding: 34px 16px 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .sub-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--crimson-bright);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 30px;
+      background: rgba(125, 31, 45, 0.16);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.3rem, 5.5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-shadow: 0 0 28px rgba(181, 53, 72, 0.35);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--silver);
+      font-size: 1rem;
+      max-width: 640px;
+      margin: 0 auto 20px;
+      font-weight: 300;
+    }
+    .bot-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--ash); text-decoration: none;
+      background: linear-gradient(135deg, rgba(125,31,45,0.55), rgba(20,10,13,0.9));
+      border: 1px solid var(--crimson);
+      padding: 10px 22px; border-radius: 30px; font-size: 0.86rem;
+      transition: 0.3s;
+      box-shadow: 0 4px 22px rgba(125, 31, 45, 0.28);
+    }
+    .bot-link:hover { background: var(--crimson); transform: translateY(-2px); }
+    .nav-wrap {
+      position: sticky; top: 8px; z-index: 50;
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+      padding: 10px 12px;
+      background: rgba(7, 6, 8, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 36px;
+      margin-bottom: 38px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+    .nav-wrap a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.78rem; padding: 6px 12px; border-radius: 18px;
+      transition: 0.25s;
+    }
+    .nav-wrap a:hover { color: #fff; background: var(--crimson-soft); }
+    section {
+      margin: 40px 0;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--crimson);
+      border-radius: 16px;
+      padding: 28px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 38px rgba(0,0,0,0.5);
+      transition: border-color 0.3s;
+    }
+    section:hover { border-left-color: var(--crimson-bright); }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.1rem);
+      font-weight: 700; color: #fff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      letter-spacing: 0.3px;
+    }
+    h2 span.num {
+      color: var(--crimson-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem; font-weight: 600;
+    }
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.42rem; color: #f3d8dc;
+      margin: 24px 0 10px;
+      letter-spacing: 0.2px;
+    }
+    .lead { color: var(--silver); font-size: 0.96rem; margin-bottom: 14px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 10px 0;
+      font-size: 0.94rem;
+      transition: 0.25s;
+    }
+    .card:hover { background: rgba(255,255,255,0.045); }
+    .alert-box {
+      background: rgba(125, 31, 45, 0.18);
+      border: 1px solid rgba(181, 53, 72, 0.42);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      font-size: 0.93rem;
+    }
+    .ornament {
+      text-align: center; color: var(--crimson-bright);
+      letter-spacing: 10px; font-size: 0.8rem; margin: 18px 0; opacity: 0.7;
+    }
+    .tag {
+      display: inline-block; padding: 2px 10px; border-radius: 20px;
+      font-size: 0.74rem; font-weight: 600; letter-spacing: 0.6px;
+      margin-right: 8px; text-transform: uppercase;
+    }
+    .tag-red { background: #7d1f2d; color: #fff; }
+    .tag-orange { background: #7d4424; color: #fff2e6; }
+    .tag-yellow { background: #615120; color: #fff9db; }
+    ul, ol { padding-left: 20px; margin: 10px 0; }
+    li { margin: 7px 0; color: #d9d0d0; }
+    li::marker { color: var(--crimson-bright); }
+    code {
+      background: rgba(125, 31, 45, 0.28);
+      padding: 2px 6px; border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85em; color: #ffc2cc;
+    }
+    details {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+    details summary {
+      cursor: pointer;
+      padding: 13px 16px;
+      font-weight: 500;
+      color: #f3e6e8;
+      list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: 0.2s;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::after {
+      content: "＋"; color: var(--crimson-bright); font-size: 1rem;
+    }
+    details[open] summary::after { content: "－"; }
+    details summary:hover { background: rgba(125,31,45,0.16); }
+    details .details-body {
+      padding: 4px 18px 16px; border-top: 1px solid var(--border-soft);
+      font-size: 0.93rem;
+    }
+    .report-annotated {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+      margin: 12px 0 24px;
+    }
+    .report-template-box {
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(181, 53, 72, 0.34);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.83rem;
+      line-height: 1.72;
+      white-space: pre-wrap;
+      color: #f7e3e6;
+    }
+    .report-arrows-box { display: flex; flex-direction: column; gap: 8px; }
+    .arrow-note {
+      display: flex; align-items: flex-start; gap: 8px;
+      background: rgba(125, 31, 45, 0.14);
+      border: 1px solid rgba(125, 31, 45, 0.28);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+    .arrow-note .arrow {
+      color: var(--crimson-bright); font-weight: 700; font-size: 1rem;
+      line-height: 1.25; white-space: nowrap;
+    }
+    .arrow-note b { color: #fff; }
+    .role-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .role-tab {
+      padding: 8px 15px; border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted); cursor: pointer;
+      font-size: 0.84rem; transition: 0.25s;
+    }
+    .role-tab.active, .role-tab:hover {
+      background: var(--crimson); color: #fff; border-color: var(--crimson-bright);
+    }
+    .role-pane { display: none; }
+    .role-pane.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px; margin: 14px 0;
+    }
+    .report-grid input, .report-grid select, .report-grid textarea {
+      width: 100%;
+      background: rgba(0,0,0,0.58);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px;
+      color: #fff; font-family: 'Inter', sans-serif; font-size: 0.88rem;
+    }
+    .report-grid textarea { min-height: 72px; resize: vertical; }
+    .report-grid input:focus, .report-grid select:focus, .report-grid textarea:focus {
+      outline: none; border-color: var(--crimson-bright);
+    }
+    .gen-btn {
+      background: linear-gradient(135deg, var(--crimson), #3d1018);
+      border: 1px solid var(--crimson-bright);
+      color: #fff; padding: 10px 22px; border-radius: 10px;
+      cursor: pointer; font-size: 0.92rem; font-weight: 500;
+      transition: 0.25s;
+    }
+    .gen-btn:hover { filter: brightness(1.18); transform: translateY(-1px); }
+    .report-output {
+      margin-top: 14px;
+      background: rgba(0,0,0,0.65);
+      border: 1px dashed var(--crimson);
+      border-radius: 12px; padding: 16px;
+      white-space: pre-wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem; color: #f4dede;
+      display: none;
+    }
+    .psych-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px; margin-top: 14px;
+    }
+    .psych-card {
+      background: rgba(255,255,255,0.028);
+      border: 1px solid rgba(181, 53, 72, 0.24);
+      border-radius: 14px; padding: 18px;
+      transition: 0.25s;
+    }
+    .psych-card:hover { border-color: var(--crimson-bright); }
+    .psych-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.28rem; color: #f6d5dc; margin-bottom: 8px;
+    }
+    .psych-card p, .psych-card li { font-size: 0.9rem; }
+    .cmd {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(125, 31, 45, 0.14);
+      border: 1px solid rgba(125, 31, 45, 0.34);
+      padding: 10px 14px; margin: 8px 0; border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #f6d5dc;
+      flex-wrap: wrap;
+    }
+    .cmd b { color: #fff; }
+    .copy-btn {
+      background: rgba(125, 31, 45, 0.5);
+      border: 1px solid var(--crimson); color: #fff;
+      padding: 5px 11px; border-radius: 6px; cursor: pointer;
+      font-size: 0.75rem; font-family: 'Inter', sans-serif; transition: 0.2s;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--crimson-bright); }
+    footer {
+      text-align: center; margin-top: 50px; padding-top: 24px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem;
+    }
+    .up-btn {
+      display: inline-block; margin-top: 12px; color: var(--ash);
+      text-decoration: none; padding: 8px 18px;
+      border: 1px solid var(--border); border-radius: 20px;
+      font-size: 0.8rem; transition: 0.25s;
+    }
+    .up-btn:hover { background: var(--crimson-soft); border-color: var(--crimson-bright); }
+    .music-player {
+      position: fixed; bottom: 18px; right: 18px; z-index: 100;
+      display: flex; align-items: center; gap: 11px;
+      background: rgba(16, 11, 14, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--crimson);
+      border-radius: 50px; padding: 7px 14px 7px 7px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 20px rgba(125,31,45,0.35);
+    }
+    .vinyl {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: radial-gradient(circle, #b53548 15%, #1a1114 16%, #111 42%, #2a1b20 72%);
+      border: 2px solid #333;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .vinyl::after {
+      content: "▶"; font-size: 0.75rem; color: #fff;
+      background: rgba(0,0,0,0.55); width: 18px; height: 18px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .music-player.playing .vinyl { animation: spin 6s linear infinite; }
+    .music-player.playing .vinyl::after { content: "❚❚"; font-size: 0.56rem; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .track-info { display: flex; flex-direction: column; font-size: 0.78rem; }
+    .track-title { color: #fff; font-weight: 600; }
+    .track-sub { color: var(--muted); font-size: 0.68rem; }
+    .upload-music-btn {
+      background: rgba(125, 31, 45, 0.38);
+      border: 1px solid var(--crimson);
+      color: #fff; font-size: 0.67rem;
+      padding: 3px 8px; border-radius: 14px; cursor: pointer; margin-top: 3px;
+    }
+    .upload-music-btn:hover { background: var(--crimson); }
+    @media (max-width: 720px) {
+      .report-annotated { grid-template-columns: 1fr; }
+      section { padding: 20px 15px; }
+      .music-player { bottom: 10px; right: 10px; padding: 5px 10px 5px 5px; }
+      .track-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="embers"></canvas>
+
+<div class="container">
+  <header>
+    <div class="sub-tag">Evaporation of Truth</div>
+    <h1>Испарение истины</h1>
+    <p class="subtitle">Кодекс администрации, психология разборов, санкции и отчётность. Пространство, где порядок держится на спокойствии и ясности.</p>
+    <a class="bot-link" href="http://bot-1792876964-6335-mitaweq.bothost.tech/" target="_blank">🛡️ Инструкция бота</a>
+  </header>
+
+  <nav class="nav-wrap">
+    <a href="#start">Начало</a>
+    <a href="#violations">Нарушения</a>
+    <a href="#conflicts">Конфликты</a>
+    <a href="#psychology">Психология</a>
+    <a href="#newbies">Новички</a>
+    <a href="#sanctions">Санкции</a>
+    <a href="#duties">Должности</a>
+    <a href="#chat-rules">Правила чата</a>
+    <a href="#reports">Отчёты</a>
+    <a href="#bot">Команды бота</a>
+  </nav>
+
+  <section id="start">
+    <h2><span class="num">I · 1.1</span> С чего начинается смена</h2>
+    <p class="lead">Администратор входит в чат не как надзиратель, а как хранитель атмосферы. Перед первым действием настрой свою внутреннюю опору.</p>
+    <div class="card"><b>1. Режим наблюдения.</b> Определи, сколько времени в день ты можешь уделять чату и в какие часы ты чаще онлайн.</div>
+    <div class="card"><b>2. Приоритет внимания.</b> Смотри в первую очередь на оскорбления, спам, провокации, политику и религию, 18+, слив личной информации.</div>
+    <div class="card"><b>3. Фиксация.</b> Скриншот, цитата, ссылка на сообщение — доказательная база важнее спешки.</div>
+    <div class="card"><b>4. Линия доклада.</b> Младший администратор сообщает старшему, старший — владельцу.</div>
+    <div class="ornament">✦ ✦ ✦</div>
+    <h2><span class="num">I · 1.2</span> Уровни тревоги</h2>
+    <div class="card"><span class="tag tag-red">Красный</span> <b>Реакция немедленная:</b> доксинг и слив личных данных, 18+ контент и расчленёнка, массовые оскорбления, прямые угрозы.</div>
+    <div class="card"><span class="tag tag-orange">Оранжевый</span> <b>Реакция в течение часа:</b> оскорбления, унижения, травля; провокации и эскалация конфликта; политика, религия, острые социальные темы; спам, «лесенка» от 10 сообщений.</div>
+    <div class="card"><span class="tag tag-yellow">Жёлтый</span> <b>Реакция в течение дня:</b> подколы и «шутки на грани»; нарушение правил игры в интерактиве; мелкие нарушения дисциплины.</div>
+  </section>
+
+  <section id="violations">
+    <h2><span class="num">II · 2.1</span> Нарушения и их фиксация</h2>
+    <ol>
+      <li><b>Зафиксируй факт.</b> Скриншот, цитата, ссылка. Без доказательств санкция может быть оспорена.</li>
+      <li><b>Определи пункт правил.</b> Какой именно пункт нарушен: 3.1, 3.2, 3.5 и т.д.</li>
+      <li><b>Определи уровень.</b> Красный, оранжевый или жёлтый.</li>
+      <li><b>Выбери санкцию.</b> Варн, мут или бан — строго в рамках правил и твоих полномочий.</li>
+      <li><b>Выдай санкцию.</b> С указанием причины и конкретного пункта правил.</li>
+      <li><b>Внеси в отчёт.</b> Кто, когда, за что и какая мера применена.</li>
+      <li><b>Сообщи старшему или владельцу</b>, если ты младший администратор или нарушение серьёзное.</li>
+    </ol>
+    <h3>Тени частых ошибок</h3>
+    <div class="card"><b>Санкция без доказательств.</b> Нарушитель оспорит решение — фиксируй всегда.</div>
+    <div class="card"><b>Санкция без причины.</b> Участник не поймёт, за что наказан — указывай пункт правил.</div>
+    <div class="card"><b>Санкция на эмоциях.</b> В гневе легко перегнуть — передай ситуацию другому администратору.</div>
+    <div class="card"><b>Санкция за то, что не является нарушением.</b> Это превышение полномочий — сверься с правилами.</div>
+    <div class="card"><b>Санкция в споре с другим админом.</b> Полномочия — не инструмент мести; такие конфликты решает владелец.</div>
+  </section>
+
+  <section id="conflicts">
+    <h2><span class="num">III · 3.1</span> Конфликты: как удержать равновесие</h2>
+    <ol>
+      <li><b>Останови вспышку.</b> Напиши в чат: «Конфликт окончен. Разбор — в ЛС».</li>
+      <li><b>Выясни причину.</b> Спроси обе стороны отдельно: что произошло, кто начал, что было сказано.</li>
+      <li><b>Определи нарушителя.</b> Сверься с правилами: были ли оскорбления, провокации, эскалация.</li>
+      <li><b>Прими решение.</b> Кто прав, кто виноват, нужна ли санкция.</li>
+      <li><b>Объясни сторонам.</b> Решение озвучивается в ЛС, спокойно и по пунктам.</li>
+      <li><b>Внеси в отчёт.</b> Кто, что и какое решение было принято.</li>
+      <li><b>Сообщи владельцу</b>, если конфликт серьёзный или ты не уверен в решении.</li>
+    </ol>
+    <h3>Ошибки при разборе</h3>
+    <ul>
+      <li><b>Публичный разбор</b> — участники чувствуют себя некомфортно. Решение: только ЛС.</li>
+      <li><b>Поддержка одной стороны</b> — вторая обижается. Решение: нейтралитет.</li>
+      <li><b>Решение без выяснения</b> — риск ошибиться. Решение: выслушай обе стороны.</li>
+      <li><b>Эмоции</b> — можно перегнуть. Решение: передай другому администратору.</li>
+      <li><b>Вовлечение других</b> — лишние свидетели раздувают ссору. Решение: только ЛС.</li>
+    </ul>
+  </section>
+
+  <section id="psychology">
+    <h2>🧠 Психология конфликтов, ссор и комфорта</h2>
+    <p class="lead">Администратор — не только тот, кто выдаёт варны, но и тот, кто регулирует эмоциональный фон чата. Ниже — практические приёмы для разбора сложных ситуаций.</p>
+    <div class="psych-grid">
+      <div class="psych-card">
+        <h4>1. Алгоритм деэскалации ссоры</h4>
+        <ul>
+          <li><b>Снизь градус:</b> переведи разбор в ЛС, убери зрителей — в толпе люди защищаются агрессивнее.</li>
+          <li><b>Сначала факты, потом чувства:</b> «Что именно было написано?» (скрин/цитата), затем «Что ты почувствовал?».</li>
+          <li><b>Не назначай виноватого сразу:</b> выслушай вторую сторону 
